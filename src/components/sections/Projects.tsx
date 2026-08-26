@@ -8,19 +8,27 @@ const projects = [
   {
     number: "01",
     featured: true,
-    title: "Project Alpha",
+    title: "EUPI (Ethiopian Unified Payment Interface)",
     description:
-      "A full-stack application that solves a real-world problem. Built with care for performance and user experience from the ground up.",
-    tags: ["Next.js", "TypeScript", "PostgreSQL", "Docker"],
-    link: "#",
+      "A national-scale open banking gateway that unifies Ethiopia's fragmented banking ecosystem into a single interoperable switch by binding Fayda National Digital ID with real-time multi-bank balance discovery (AIS), smart-routed instant payments (PIS), and a secure OAuth 2.0 developer ecosystem.",
+    tags: [
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL",
+      "Python",
+      "FastAPI",
+      "Redis",
+      "Docker",
+    ],
+    link: "https://github.com/Ethiopian-Unified-Payment-Interface",
   },
   {
     number: "02",
-    featured: false,
-    title: "Project Beta",
+    featured: true,
+    title: "Kifiya MTNS (Multi-Tenant Notification System)",
     description:
-      "A backend system handling high-throughput data with efficient API design and caching strategies.",
-    tags: ["Node.js", "Redis", "REST API"],
+      "an enterprise control plane and notification delivery platform that enables organizations to onboard multiple client tenants, configure and prioritize multi-channel provider gateways (SMS, Email, In-App, and WhatsApp), author localized message templates, and reliably dispatch, monitor, and retry high-volume notifications with automated failover and live delivery analytics.",
+    tags: ["Next.js", "React", "Tailwind CSS", "OAuth 2.0"],
     link: "#",
   },
   {
