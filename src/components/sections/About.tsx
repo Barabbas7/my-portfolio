@@ -5,7 +5,7 @@ import Container from "@/components/ui/Container";
 import CountUp from "@/components/ui/CountUp";
 
 const stats = [
-  { value: 5, suffix: "+", label: "Years coding" },
+  { value: 3, suffix: "+", label: "Years coding" },
   { value: 10, suffix: "+", label: "Projects" },
   { value: 8, suffix: "+", label: "Languages" },
 ];

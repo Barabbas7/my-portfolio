@@ -4,10 +4,34 @@ import ScrollReveal from "@/components/ui/ScrollReveal";
 import Container from "@/components/ui/Container";
 import { motion } from "framer-motion";
 
-const projects = [
+interface Project {
+  number: string;
+  featured: boolean;
+  type: "Personal" | "Company";
+  company?: string;
+  title: string;
+  description: string;
+  tags: string[];
+  link: string;
+}
+
+const projects: Project[] = [
   {
     number: "01",
     featured: true,
+    type: "Company",
+    company: "Kifiya Financial Technology",
+    title: "MTNS (Multi-Tenant Notification System)",
+    description:
+      "An enterprise control plane and notification delivery platform that enables organizations to onboard multiple client tenants, configure and prioritize multi-channel provider gateways (SMS, Email, In-App, and WhatsApp), author localized message templates, and reliably dispatch, monitor, and retry high-volume notifications with automated failover and live delivery analytics.",
+    tags: ["Next.js", "React", "Tailwind CSS", "OAuth 2.0"],
+    link: "#",
+  },
+  {
+    number: "02",
+    featured: false,
+    type: "Company",
+    company: "Kifiya Financial Technology",
     title: "EUPI (Ethiopian Unified Payment Interface)",
     description:
       "A national-scale open banking gateway that unifies Ethiopia's fragmented banking ecosystem into a single interoperable switch by binding Fayda National Digital ID with real-time multi-bank balance discovery (AIS), smart-routed instant payments (PIS), and a secure OAuth 2.0 developer ecosystem.",
@@ -23,17 +47,9 @@ const projects = [
     link: "https://github.com/Ethiopian-Unified-Payment-Interface",
   },
   {
-    number: "02",
-    featured: true,
-    title: "Kifiya MTNS (Multi-Tenant Notification System)",
-    description:
-      "an enterprise control plane and notification delivery platform that enables organizations to onboard multiple client tenants, configure and prioritize multi-channel provider gateways (SMS, Email, In-App, and WhatsApp), author localized message templates, and reliably dispatch, monitor, and retry high-volume notifications with automated failover and live delivery analytics.",
-    tags: ["Next.js", "React", "Tailwind CSS", "OAuth 2.0"],
-    link: "#",
-  },
-  {
     number: "03",
     featured: false,
+    type: "Personal",
     title: "FarmWise",
     description:
       "A smart agriculture mobile app that helps farmers make better farming decisions using climate forecasts, market insights, and personalized crop planning.",
@@ -43,6 +59,7 @@ const projects = [
   {
     number: "04",
     featured: false,
+    type: "Personal",
     title: "ParkIT",
     description:
       "A Flutter-based smart parking management application powered by Firebase to monitor parking space occupancy in real time and provide live availability updates to users and administrators.",
@@ -52,6 +69,7 @@ const projects = [
   {
     number: "05",
     featured: false,
+    type: "Personal",
     title: "Blog Mastery",
     description:
       "An E-book website for downloading a free E-book. This website has a light, business-like design. ",
@@ -94,11 +112,7 @@ export default function Projects() {
               className={project.featured ? "md:col-span-2" : ""}
             >
               <motion.div
-                className={`relative rounded-xl p-6 h-full cursor-pointer ${
-                  project.featured
-                    ? "grid md:grid-cols-2 gap-6 items-center"
-                    : ""
-                }`}
+                className="relative rounded-xl p-6 h-full cursor-pointer flex flex-col justify-between"
                 style={{
                   background: "var(--color-navy-mid)",
                   border: "1px solid rgba(77,179,255,0.1)",
@@ -130,67 +144,127 @@ export default function Projects() {
                       "radial-gradient(circle, rgba(77,179,255,0.06) 0%, transparent 70%)",
                   }}
                 />
-                <div className="relative z-10">
-                  <p
-                    className="font-mono text-xs tracking-widest mb-3 opacity-70"
-                    style={{ color: "var(--color-cyan)" }}
-                  >
-                    {project.number} {project.featured && "— Featured"}
-                  </p>
-                  <h3
-                    className="font-display font-semibold text-lg mb-2"
-                    style={{ color: "var(--color-near-white)" }}
-                  >
-                    {project.title}
-                  </h3>
-                  <p
-                    className="text-sm leading-relaxed mb-4"
-                    style={{ color: "var(--color-chrome)" }}
-                  >
-                    {project.description}
-                  </p>
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="font-mono text-xs px-2 py-1 rounded"
-                        style={{
-                          background: "rgba(77,179,255,0.08)",
-                          border: "1px solid rgba(77,179,255,0.15)",
-                          color: "var(--color-ice)",
-                        }}
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                  <a
-                    href={project.link}
-                    className="inline-flex items-center gap-2 text-xs font-display transition-opacity duration-150 hover:opacity-70"
-                    style={{
-                      color: "var(--color-cyan)",
-                      textDecoration: "none",
-                    }}
-                  >
-                    View project →
-                  </a>
-                </div>
-                {project.featured && (
-                  <div
-                    className="rounded-lg h-36 flex items-center justify-center"
-                    style={{
-                      background: "var(--color-navy-deep)",
-                      border: "1px solid rgba(77,179,255,0.08)",
-                    }}
-                  >
-                    <span
-                      className="font-mono text-xs"
-                      style={{ color: "rgba(77,179,255,0.3)" }}
+                <div className="relative z-10 w-full flex flex-col h-full">
+                  {/* Top Bar: Number on Left, Badge on Far Right */}
+                  <div className="flex items-center justify-between gap-2 mb-4 w-full">
+                    <p
+                      className="font-mono text-xs tracking-widest opacity-70"
+                      style={{ color: "var(--color-cyan)" }}
                     >
-                      [ live preview ]
+                      {project.number} {project.featured && "— Featured"}
+                    </p>
+
+                    {/* Project Type Badge */}
+                    <span
+                      className="font-mono text-[10px] px-2.5 py-0.5 rounded-full inline-flex items-center gap-1.5"
+                      style={{
+                        background:
+                          project.type === "Company"
+                            ? "rgba(240, 146, 30, 0.12)"
+                            : "rgba(77, 179, 255, 0.08)",
+                        border:
+                          project.type === "Company"
+                            ? "1px solid rgba(240, 146, 30, 0.35)"
+                            : "1px solid rgba(77, 179, 255, 0.25)",
+                        color:
+                          project.type === "Company"
+                            ? "var(--color-amber)"
+                            : "var(--color-cyan)",
+                      }}
+                    >
+                      <span
+                        className="w-1.5 h-1.5 rounded-full"
+                        style={{
+                          background:
+                            project.type === "Company"
+                              ? "var(--color-amber)"
+                              : "var(--color-cyan)",
+                        }}
+                      />
+                      {project.company ? project.company : project.type}
                     </span>
                   </div>
-                )}
+
+                  {/* Body: 2-columns if featured, 1-column otherwise */}
+                  <div
+                    className={
+                      project.featured
+                        ? "grid md:grid-cols-2 gap-6 items-center"
+                        : "flex flex-col h-full justify-between"
+                    }
+                  >
+                    <div className="h-full flex flex-col justify-between">
+                      <div>
+                        <h3
+                          className="font-display font-semibold text-lg mb-2"
+                          style={{ color: "var(--color-near-white)" }}
+                        >
+                          {project.title}
+                        </h3>
+                        <p
+                          className="text-sm leading-relaxed mb-4"
+                          style={{ color: "var(--color-chrome)" }}
+                        >
+                          {project.description}
+                        </p>
+                        <div className="flex flex-wrap gap-2 mb-4">
+                          {project.tags.map((tag) => (
+                            <span
+                              key={tag}
+                              className="font-mono text-xs px-2 py-1 rounded"
+                              style={{
+                                background: "rgba(77,179,255,0.08)",
+                                border: "1px solid rgba(77,179,255,0.15)",
+                                color: "var(--color-ice)",
+                              }}
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                      <div>
+                        <a
+                          href={project.link}
+                          target={
+                            project.link.startsWith("http")
+                              ? "_blank"
+                              : undefined
+                          }
+                          rel={
+                            project.link.startsWith("http")
+                              ? "noopener noreferrer"
+                              : undefined
+                          }
+                          className="inline-flex items-center gap-2 text-xs font-display transition-opacity duration-150 hover:opacity-70"
+                          style={{
+                            color: "var(--color-cyan)",
+                            textDecoration: "none",
+                          }}
+                        >
+                          View project →
+                        </a>
+                      </div>
+                    </div>
+
+                    {project.featured && (
+                      <div
+                        className="rounded-lg h-36 flex items-center justify-center w-full"
+                        style={{
+                          background: "var(--color-navy-deep)",
+                          border: "1px solid rgba(77,179,255,0.08)",
+                        }}
+                      >
+                        <span
+                          className="font-mono text-xs"
+                          style={{ color: "rgba(77,179,255,0.3)" }}
+                        >
+                          [ live preview ]
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                </div>
               </motion.div>
             </ScrollReveal>
           ))}
